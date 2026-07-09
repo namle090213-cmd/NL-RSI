@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NL RSI Panel">
+<meta name="theme-color" content="#0B0E11">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<title>NL RSI × Elliott Wave — Bảng điều khiển đa khung thời gian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0E11;
+    --panel:#141922;
+    --panel-2:#0F1319;
+    --border:#232A35;
+    --text:#E8ECEF;
+    --muted:#7C8798;
+    --buy:#16C784;
+    --buy-dim:#16C78422;
+    --sell:#EA3943;
+    --sell-dim:#EA394322;
+    --amber:#F0B90B;
+    --amber-dim:#F0B90B22;
+    --gray-dim:#7C879822;
+    --mono:'IBM Plex Mono', monospace;
+    --sans:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);padding:28px 18px 60px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:1180px;margin:0 auto;}
+
+  .topbar{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:14px 18px;margin-bottom:20px;flex-wrap:wrap;gap:8px;}
+  .topbar-left{display:flex;align-items:center;gap:12px;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--buy);box-shadow:0 0 8px var(--buy);animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+  .topbar h1{font-family:var(--mono);font-size:14px;letter-spacing:.04em;margin:0;font-weight:600;color:var(--text);}
+  .topbar .sub{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:2px;}
+  .clock{font-family:var(--mono);font-size:11px;color:var(--muted);}
+
+  h2.section-title{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 12px 2px;display:flex;align-items:center;gap:8px;}
+  h2.section-title .idx{color:var(--amber);}
+  .card{border:1px solid var(--border);background:var(--panel);border-radius:10px;padding:18px;margin-bottom:18px;}
+
+  /* Matrix rows */
+  .matrix-row{border:1px solid var(--border);background:var(--panel-2);border-radius:8px;padding:12px 14px;margin-bottom:10px;}
+  .matrix-row-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;}
+  .matrix-tf{font-family:var(--mono);font-weight:700;font-size:14px;}
+  .matrix-status{font-family:var(--mono);font-size:10.5px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);color:var(--muted);}
+  .matrix-status.up{color:var(--buy);border-color:var(--buy);background:var(--buy-dim);}
+  .matrix-status.down{color:var(--sell);border-color:var(--sell);background:var(--sell-dim);}
+
+  .seg{display:flex;gap:8px;flex-wrap:wrap;}
+  .seg button{font-family:var(--mono);font-size:12px;background:var(--panel);border:1px solid var(--border);color:var(--muted);padding:7px 12px;border-radius:7px;cursor:pointer;transition:all .15s ease;}
+  .seg button:hover{border-color:#3a4250;color:var(--text);}
+  .seg button.on-up{background:var(--buy-dim);border-color:var(--buy);color:var(--buy);}
+  .seg button.on-down{background:var(--sell-dim);border-color:var(--sell);color:var(--sell);}
+  .seg button.on-neutral{background:var(--gray-dim);border-color:var(--muted);color:var(--text);}
+  .seg-label{font-family:var(--mono);font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 6px;}
+
+  .phase-row{margin-top:2px;}
+  .phase-btn{font-size:12px;text-align:left;line-height:1.3;max-width:260px;}
+
+  /* Grid: ladder + summary */
+  .grid{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;}
+  .ladder-col{flex:0 0 210px;}
+  .summary-col{flex:1;min-width:320px;}
+
+  .ladder{position:relative;padding-left:26px;}
+  .ladder-line{position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--border);}
+  .rung{position:relative;padding:9px 0 9px 8px;}
+  .rung-dot{position:absolute;left:-26px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--panel-2);border:2px solid var(--border);transition:all .2s ease;}
+  .rung.st-up .rung-dot{border-color:var(--buy);background:var(--buy);box-shadow:0 0 10px #16C78488;}
+  .rung.st-down .rung-dot{border-color:var(--sell);background:var(--sell);box-shadow:0 0 10px #EA394388;}
+  .rung.st-prepare-up .rung-dot{border-color:var(--buy);background:var(--panel-2);}
+  .rung.st-prepare-down .rung-dot{border-color:var(--sell);background:var(--panel-2);}
+  .rung.st-blocked .rung-dot{border-color:var(--amber);background:var(--panel-2);}
+  .rung-label{font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+  .rung.st-up .rung-label{color:var(--buy);font-weight:600;}
+  .rung.st-down .rung-label{color:var(--sell);font-weight:600;}
+  .rung.st-prepare-up .rung-label{color:var(--buy);font-weight:600;}
+  .rung.st-prepare-down .rung-label{color:var(--sell);font-weight:600;}
+  .rung.st-blocked .rung-label{color:var(--amber);font-weight:600;}
+  .rung-tag{font-size:9px;font-family:var(--mono);color:var(--muted);display:block;margin-top:1px;}
+
+  /* Summary cards */
+  .sig-card{border:1px solid var(--border);background:var(--panel-2);border-radius:8px;padding:12px 14px;margin-bottom:9px;}
+  .sig-card.up{border-left:3px solid var(--buy);}
+  .sig-card.down{border-left:3px solid var(--sell);}
+  .sig-card.prepare-up{border-left:3px dashed var(--buy);}
+  .sig-card.prepare-down{border-left:3px dashed var(--sell);}
+  .sig-card.blocked{border-left:3px solid var(--amber);}
+  .sig-card.unknown{border-left:3px solid var(--border);opacity:.6;}
+  .sig-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+  .sig-tf{font-family:var(--mono);font-weight:700;font-size:13px;}
+  .sig-badge{font-family:var(--mono);font-size:10px;padding:2px 8px;border-radius:20px;}
+  .sig-badge.up{color:var(--buy);background:var(--buy-dim);}
+  .sig-badge.down{color:var(--sell);background:var(--sell-dim);}
+  .sig-badge.prepare-up{color:var(--buy);background:var(--panel);border:1px dashed var(--buy);}
+  .sig-badge.prepare-down{color:var(--sell);background:var(--panel);border:1px dashed var(--sell);}
+  .sig-badge.blocked{color:var(--amber);background:var(--amber-dim);}
+  .sig-badge.unknown{color:var(--muted);background:var(--gray-dim);}
+  .sig-text{font-size:12.5px;color:var(--text);line-height:1.5;}
+  .sig-text b{font-family:var(--mono);}
+  .sig-parents{font-family:var(--mono);font-size:10px;color:var(--muted);margin-top:5px;}
+
+  .special-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media (max-width:640px){.special-grid{grid-template-columns:1fr;} .phase-btn{max-width:none;}}
+  .special-item{border:1px solid var(--border);background:var(--panel-2);border-radius:8px;padding:12px 14px;}
+  .special-item .cond{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:6px;}
+  .special-item .res{font-size:13px;color:var(--text);line-height:1.5;}
+  .special-item.buy{border-left:3px solid var(--buy);}
+  .special-item.sell{border-left:3px solid var(--sell);}
+
+  .footnote{font-family:var(--mono);font-size:10.5px;color:var(--muted);text-align:center;margin-top:24px;line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="dot"></div>
+      <div>
+        <h1>NL RSI × ELLIOTT WAVE — MULTI-TIMEFRAME PANEL</h1>
+        <div class="sub">RSI(14) · EMA9 · WMA45 · VWAP + Fibonacci — logic liên khung 1W → 3D/2D → 1D/12H → 4H → 1H</div>
+      </div>
+    </div>
+    <div class="clock" id="clock"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title"><span class="idx">01</span> Ma trận đa khung thời gian — nhập trạng thái từng khung bạn đang theo dõi</h2>
+    <div id="matrixBody"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title"><span class="idx">02</span> Tín hiệu tổng hợp (tính theo cây phụ thuộc giữa các khung)</h2>
+    <div class="grid">
+      <div class="ladder-col">
+        <div class="ladder"><div class="ladder-line"></div><div id="ladderBody"></div></div>
+      </div>
+      <div class="summary-col" id="summaryBody"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="section-title"><span class="idx">03</span> Trường hợp đặc biệt của RSI (áp dụng độc lập, mọi khung)</h2>
+    <div class="special-grid" id="specialBody"></div>
+  </div>
+
+  <div class="footnote">Công cụ hỗ trợ hệ thống hoá quy trình ra quyết định cá nhân — không phải khuyến nghị đầu tư. Mọi quyết định giao dịch vẫn cần xác nhận thủ công trên biểu đồ thực tế.</div>
+</div>
+
+<script>
+const NODES_ALL   = ["1W","3D","2D","1D","12H","4H","1H"];
+const MATRIX_TFS  = ["1W","3D","2D","1D","12H","4H"]; // khung người dùng tự nhập trạng thái
+const ENTRY_NODES = ["3D","2D","1D","12H","4H","1H"]; // khung có thể là điểm vào lệnh, phụ thuộc khung cha liền kề
+
+// Bản đồ CHA LIỀN KỀ (1 cấp) của mỗi khung. 4H có 2 lựa chọn cha (1D HOẶC 12H) —
+// chỉ cần MỘT trong hai đồng thuận là đủ điều kiện vào lệnh ở 4H (và theo đó là 1H).
+const LOCAL_PARENTS = {
+  "3D":  ["1W"],
+  "2D":  ["1W"],
+  "1D":  ["3D"],
+  "12H": ["2D"],
+  "4H":  ["1D","12H"],
+  "1H":  ["4H"]
+};
+
+const PHASE_LABEL = {
+  up:   { early:"Mới lên / đi nửa đường (Sóng 1–2)", extreme:"Gần hết — RSI đã chạm 80 (chờ Sóng 5)", weak:"Gần hết — RSI chỉ 64–70 rồi cắt xuống EMA9 (đổi chiều)" },
+  down: { early:"Mới xuống / đi nửa đường (Sóng 1–2)", extreme:"Gần hết — RSI đã chạm 20 (chờ Sóng 5)", weak:"Gần hết — RSI chỉ 30–36 rồi cắt lên EMA9 (đổi chiều)" }
+};
+
+const SPECIAL = [
+  { cond:"RSI rơi từ 80 → 30–36", res:"Sẽ có nhịp hồi lên → BUY để ăn sóng hồi của khung đó.", type:"buy" },
+  { cond:"RSI rơi từ 80 → 20", res:"Đây là chiều SELL rồi. Khi hồi lên vùng 50 → SELL.", type:"sell" },
+  { cond:"RSI từ 20 → 64–70", res:"Sẽ có nhịp hồi xuống → SELL để ăn sóng hồi của khung đó.", type:"sell" },
+  { cond:"RSI từ 20 → 80", res:"Đây là chiều BUY. Đợi hồi về vùng 50 → BUY.", type:"buy" },
+];
+
+// state: { "1W": {dir:null|'up'|'down', phase:null|'early'|'extreme'|'weak'}, ... }
+let matrix = {};
+MATRIX_TFS.forEach(tf => matrix[tf] = { dir: null, phase: null });
+
+function setDir(tf, dir){
+  matrix[tf].dir = (matrix[tf].dir === dir) ? null : dir;
+  matrix[tf].phase = null;
+  render();
+}
+function setPhase(tf, phase){
+  matrix[tf].phase = (matrix[tf].phase === phase) ? null : phase;
+  render();
+}
+
+// So sánh 1 khung con với 1 khung cha liền kề cụ thể
+function pairStatus(childTF, parentTF){
+  const parent = matrix[parentTF];
+  const child  = matrix[childTF];
+  if(!parent.dir) return { kind:"unknown", parent: parentTF };
+
+  // Chưa xác định hướng riêng của khung con -> chỉ xét theo cha
+  if(!child || !child.dir){
+    if(parent.phase === "weak") return { kind:"blocked", parent: parentTF, dir: parent.dir };
+    return { kind:"go", parent: parentTF, dir: parent.dir, extreme: parent.phase === "extreme" };
+  }
+
+  if(child.dir === parent.dir){
+    if(parent.phase === "weak" || child.phase === "weak"){
+      return { kind:"blocked", parent: parentTF, dir: parent.dir };
+    }
+    return { kind:"go", parent: parentTF, dir: parent.dir, extreme: parent.phase === "extreme" || child.phase === "extreme" };
+  }
+
+  // Khung con đang ngược hướng khung cha
+  if(parent.phase === "weak"){
+    // Cha đã tự phát tín hiệu đảo chiều -> không rõ ràng, không suy ra "chuẩn bị"
+    return { kind:"blocked", parent: parentTF, dir: parent.dir };
+  }
+  // Cha mới bắt đầu / đi nửa đường / sóng 5 mà con đang điều chỉnh ngược -> tín hiệu chuẩn bị vào lệnh theo hướng cha
+  return { kind:"prepare", parent: parentTF, dir: parent.dir, child: childTF };
+}
+
+function computeStatus(tf){
+  if(tf === "1H"){
+    const base = computeStatus("4H");
+    return Object.assign({}, base, { via:"4H" });
+  }
+
+  const parentOptions = LOCAL_PARENTS[tf];
+  const results = parentOptions.map(p => pairStatus(tf, p));
+
+  const goes = results.filter(r => r.kind === "go");
+  if(goes.length) return { status:"go", dir: goes[0].dir, options: goes };
+
+  const prepares = results.filter(r => r.kind === "prepare");
+  if(prepares.length) return { status:"prepare", dir: prepares[0].dir, options: prepares };
+
+  const blocked = results.filter(r => r.kind === "blocked");
+  if(blocked.length) return { status:"blocked", dir: blocked[0].dir, options: blocked };
+
+  return { status:"unknown", options: [] };
+}
+
+function render(){
+  renderMatrix();
+  renderLadder();
+  renderSummary();
+  renderSpecial();
+}
+
+function renderMatrix(){
+  const el = document.getElementById('matrixBody');
+  el.innerHTML = '';
+  MATRIX_TFS.forEach(tf => {
+    const m = matrix[tf];
+    const row = document.createElement('div');
+    row.className = 'matrix-row';
+
+    let statusBadge = `<span class="matrix-status">chưa xác định</span>`;
+    if(m.dir === 'up') statusBadge = `<span class="matrix-status up">TĂNG</span>`;
+    if(m.dir === 'down') statusBadge = `<span class="matrix-status down">GIẢM</span>`;
+
+    row.innerHTML = `
+      <div class="matrix-row-head">
+        <div class="matrix-tf">${tf}</div>
+        ${statusBadge}
+      </div>
+      <div class="seg-label">Xu hướng</div>
+      <div class="seg" data-role="dir"></div>
+      ${m.dir ? `<div class="seg-label">Trạng thái (TT)</div><div class="seg phase-row" data-role="phase"></div>` : ''}
+    `;
+
+    const dirSeg = row.querySelector('[data-role="dir"]');
+    [["up","Tăng"],["down","Giảm"]].forEach(([key,label])=>{
+      const b = document.createElement('button');
+      b.textContent = label;
+      if(m.dir===key) b.className = key==='up' ? 'on-up' : 'on-down';
+      b.onclick = ()=> setDir(tf, key);
+      dirSeg.appendChild(b);
+    });
+
+    if(m.dir){
+      const phaseSeg = row.querySelector('[data-role="phase"]');
+      const labels = PHASE_LABEL[m.dir];
+      [["early",labels.early],["extreme",labels.extreme],["weak",labels.weak]].forEach(([key,label])=>{
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.className = 'phase-btn';
+        if(m.phase===key) b.className += (key==='weak' ? ' on-neutral' : (m.dir==='up' ? ' on-up' : ' on-down'));
+        b.onclick = ()=> setPhase(tf, key);
+        phaseSeg.appendChild(b);
+      });
+    }
+
+    el.appendChild(row);
+  });
+}
+
+function statusClassOf(tf){
+  if(tf === '1W'){
+    const m = matrix['1W'];
+    if(!m.dir) return 'unknown';
+    if(m.phase === 'weak') return 'blocked';
+    return m.dir === 'up' ? 'up' : 'down';
+  }
+  const s = computeStatus(tf);
+  if(s.status === 'go') return s.dir === 'up' ? 'up' : 'down';
+  if(s.status === 'prepare') return s.dir === 'up' ? 'prepare-up' : 'prepare-down';
+  if(s.status === 'blocked') return 'blocked';
+  return 'unknown';
+}
+
+function renderLadder(){
+  const body = document.getElementById('ladderBody');
+  body.innerHTML = '';
+  NODES_ALL.forEach(tf=>{
+    const cls = statusClassOf(tf);
+    const div = document.createElement('div');
+    div.className = `rung st-${cls}`;
+    div.innerHTML = `<div class="rung-dot"></div><div class="rung-label">${tf}${tf==='1W' ? '<span class="rung-tag">gốc xu hướng</span>' : ''}</div>`;
+    body.appendChild(div);
+  });
+}
+
+function badgeText(s){
+  if(s.status==='go') return s.dir==='up' ? 'BUY' : 'SELL';
+  if(s.status==='prepare') return s.dir==='up' ? 'CHUẨN BỊ BUY' : 'CHUẨN BỊ SELL';
+  if(s.status==='blocked') return 'THẬN TRỌNG';
+  return 'CHƯA ĐỦ DỮ LIỆU';
+}
+function badgeClass(s){
+  if(s.status==='go') return s.dir==='up' ? 'up' : 'down';
+  if(s.status==='prepare') return s.dir==='up' ? 'prepare-up' : 'prepare-down';
+  return s.status;
+}
+
+function renderSummary(){
+  const el = document.getElementById('summaryBody');
+  el.innerHTML = '';
+  ENTRY_NODES.forEach(tf=>{
+    const s = computeStatus(tf);
+    const card = document.createElement('div');
+    card.className = `sig-card ${badgeClass(s)}`;
+    const parentLabel = tf==='1H' ? '4H' : LOCAL_PARENTS[tf].join(' hoặc ');
+
+    let text = '';
+    if(s.status==='unknown'){
+      text = `Chưa có khung cha (${parentLabel}) nào được xác định xu hướng — chưa đủ căn cứ để vào lệnh ở ${tf}.`;
+    } else if(s.status==='prepare'){
+      const dirWord = s.dir==='up' ? 'Buy' : 'Sell';
+      const via = s.options.map(o=>o.parent).join(', ');
+      text = `Khung cha <b>${via}</b> đang mới bắt đầu / đi nửa đường theo hướng ${s.dir==='up'?'Tăng':'Giảm'}, trong khi ${tf==='1H'?'4H':tf} đang điều chỉnh ngược lại — đây là nhịp điều chỉnh bình thường. Ghi nhận: <b>chuẩn bị vào lệnh ${dirWord}</b> ở ${tf}, chờ ${tf==='1H'?'4H':tf} xác nhận quay lại đúng hướng rồi mới vào lệnh thật.`;
+    } else if(s.status==='blocked'){
+      const via = s.options.map(o=>o.parent).join(', ');
+      text = `Khung cha <b>${via}</b> đang ở trạng thái RSI yếu (đảo chiều) — KHÔNG vào lệnh ${s.dir==='up'?'BUY':'SELL'} tiếp ở ${tf}, theo dõi Form ngược lại.`;
+    } else {
+      const dirWord = s.dir==='up' ? 'BUY' : 'SELL';
+      const via = s.options.map(o=>o.parent).join(', ');
+      text = `Được phép <b>${dirWord}</b> ở khung ${tf}, theo đồng thuận với: <b>${via}</b>.`;
+      if(s.options.some(o=>o.extreme)){
+        text += ` Lưu ý: đang ở Sóng 5 (RSI đã chạm cực trị) ở khung cha — canh vào lại sau khi khung đó điều chỉnh xong để đón sóng quay về đỉnh/đáy cũ.`;
+      }
+    }
+
+    card.innerHTML = `
+      <div class="sig-head">
+        <div class="sig-tf">${tf}</div>
+        <div class="sig-badge ${badgeClass(s)}">${badgeText(s)}</div>
+      </div>
+      <div class="sig-text">${text}</div>
+      <div class="sig-parents">Cha liền kề: ${parentLabel}</div>
+    `;
+    el.appendChild(card);
+  });
+}
+
+function renderSpecial(){
+  const el = document.getElementById('specialBody');
+  el.innerHTML = '';
+  SPECIAL.forEach(item=>{
+    const div = document.createElement('div');
+    div.className = "special-item " + item.type;
+    div.innerHTML = `<div class="cond">${item.cond}</div><div class="res">${item.res}</div>`;
+    el.appendChild(div);
+  });
+}
+
+function tickClock(){
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleString('vi-VN', { hour:'2-digit', minute:'2-digit', second:'2-digit', day:'2-digit', month:'2-digit', year:'numeric' });
+}
+setInterval(tickClock, 1000);
+tickClock();
+
+render();
+</script>
+</body>
+</html>
