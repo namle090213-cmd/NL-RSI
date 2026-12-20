@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ship Lẻ</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b1f24;--mu:#6b7280;--ac:#0f9d58;--bd:#e5e7eb;--dg:#d93025;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111418;--card:#1c2127;--tx:#eceff3;--mu:#9aa3ad;--bd:#2c333b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,sans-serif;padding:12px 12px 90px;max-width:600px;margin:auto}
+.tabs{display:flex;gap:8px;margin-bottom:10px}.tabs button{flex:1;padding:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;font-size:16px;font-weight:600}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input,textarea{width:100%;padding:11px;margin:4px 0 10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.n{font-weight:700;font-size:17px}.m{color:var(--mu);font-size:14px;margin-top:2px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.b{padding:10px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:600 15px system-ui;text-decoration:none;display:inline-block}
+.call{background:var(--ac);color:#fff;border-color:var(--ac);flex:1;text-align:center;font-size:17px}
+.dg{color:var(--dg)}.done{opacity:.45}.num{display:inline-block;background:var(--ac);color:#fff;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;font-size:14px;margin-right:6px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;border:0;border-radius:28px;padding:14px 20px;font:700 16px system-ui;box-shadow:0 4px 12px #0004}
+.hide{display:none}.empty{text-align:center;color:var(--mu);padding:30px 10px}
+</style></head><body>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">Hôm nay (<span id="cn">0</span>)</button><button id="t2" onclick="tab(2)">Khách quen</button></div>
+
+<div id="v1"></div>
+
+<div id="v2" class="hide">
+<input id="q" placeholder="🔍 Tìm tên / sđt / địa chỉ" oninput="render()">
+<div id="list"></div>
+<div class="row"><button class="b" onclick="exp()">⬇ Sao lưu</button><button class="b" onclick="document.getElementById('f').click()">⬆ Khôi phục</button><input type="file" id="f" accept=".json" class="hide" onchange="imp(this)"></div>
+<textarea id="bk" class="hide" rows="5" placeholder="Dán mã sao lưu vào đây rồi bấm Khôi phục từ mã"></textarea><div class="row"><button class="b" onclick="$('bk').classList.remove('hide')">Dán mã sao lưu</button><button class="b" onclick="impT()">Khôi phục từ mã</button></div>
+<p class="m">Dữ liệu lưu trên trình duyệt điện thoại này. Nhớ bấm "Sao lưu" thỉnh thoảng để không mất danh bạ.</p>
+</div>
+
+<div id="v3" class="hide card">
+<h3 id="ft" style="margin-top:0">Thêm khách</h3>
+<label>Tên</label><input id="fn">
+<label>Số điện thoại</label><input id="fp" type="tel" inputmode="tel">
+<label>Địa chỉ</label><input id="fa">
+<label>Chỗ gửi đồ (bảo vệ, tủ, trước cửa...)</label><input id="fd">
+<label>Ghi chú</label><textarea id="fo" rows="2"></textarea>
+<div class="row"><button class="b call" onclick="save()">Lưu</button><button class="b" onclick="tab(2)">Huỷ</button></div>
+</div>
+
+<button class="fab" id="fab" onclick="edit(null)">＋ Thêm khách</button>
+
+<script>
+let C=[],T=[],eid=null;
+const SEED={"C": [{"id": "c1796605295024", "name": "Kim", "phone": "037 3171234", "addr": "R2 Sunshine Riverside", "drop": "Xuống lấy", "note": "Trả tiền mặt"}, {"id": "c1796606527564", "name": "Thu Hiền", "phone": "+84 91 5648180", "addr": "302 Cầu Giấy", "drop": "Sảnh B", "note": ""}, {"id": "c1796606740034", "name": "C Nga", "phone": "+84 98 2888769", "addr": "Hội quán cafe Vạn Phúc, HĐ", "drop": "Gửi vào quán", "note": ""}, {"id": "c1796606853461", "name": "Quỳnh", "phone": "+84 98 2977582", "addr": "CT20B KĐT Việt Hưng", "drop": "Gửi sảnh", "note": ""}, {"id": "c1796606971691", "name": "Thuý", "phone": "+84 90 2222894", "addr": "22 ngách 29 ngõ 583 Kim Ngưu", "drop": "Gửi vào nhà", "note": ""}, {"id": "c1796607077984", "name": "Hạnh", "phone": "+84 91 3037303", "addr": "34 Hàng Muối", "drop": "Gửi bảo vệ BIDV", "note": ""}, {"id": "c1796607238256", "name": "C Nga", "phone": "+84 33 3369912", "addr": "344 Kim Ngưu", "drop": "Gửi bàn ở sanh", "note": ""}, {"id": "c1796607306536", "name": "C Hà", "phone": "+84 98 5989788", "addr": "8 Ngõ Hàng Chuối, HBT", "drop": "Gửi bảo vệ", "note": ""}, {"id": "c1796607362626", "name": "C Hoa VP Đảng", "phone": "+84 97 2525105", "addr": "116 Nguyễn Chánh", "drop": "Gửi bảo vệ", "note": ""}, {"id": "c1796607513207", "name": "Thuý Hiền", "phone": "+84 98 8800889", "addr": "Nguyệt Quế 2-86 Long Biên", "drop": "", "note": ""}, {"id": "c1796607576017", "name": "Tú Anh", "phone": "+84 83 4271092", "addr": "Số 1 ngách 66 Ngõ Gốc Đề", "drop": "", "note": ""}, {"id": "c1796607784260", "name": "C Ngân sđt a Huy", "phone": "+84 88 8011789", "addr": "Toà D, 423 Minh Khai", "drop": "Gửi Sói Biển D0515", "note": ""}, {"id": "c1796607849400", "name": "Diệu Anh", "phone": "+84 97 8184495", "addr": "23 ngõ 11 Hà Trì 5", "drop": "Gửi vào nhà", "note": ""}, {"id": "c1796607929684", "name": "C Hằng", "phone": "+84 91 7128586", "addr": "72 Nguyễn Viết Xuân, HĐ", "drop": "Gửi quán tóc", "note": ""}, {"id": "c1796607993297", "name": "Phương Linh", "phone": "+84 98 3919111", "addr": "Agribank 86 Trung Kính", "drop": "Gửi bảo vệ", "note": ""}, {"id": "c1796608129668", "name": "Phạm Linh", "phone": "+84 94 6958118", "addr": "CT1A ĐN2 Mỹ Đình 2", "drop": "P504 gửi sảnh", "note": ""}, {"id": "c1796608233967", "name": "Chưa biết", "phone": "+84 96 6099966", "addr": "Mộc Hương 4 Lê Đức Thọ", "drop": "Thả vào nhà", "note": ""}, {"id": "c1796608304964", "name": "Vân An", "phone": "+84 93 4599766", "addr": "203 Nguyễn Huy Tưởng", "drop": "C905", "note": ""}, {"id": "c1796608382206", "name": "Thuý", "phone": "+84 91 1177728", "addr": "Goldmark 136 Hồ Tùng Mậu", "drop": "S1-12a08", "note": ""}], "T": [{"id": "c1796605295024", "done": true}]};
+function ld(){let has=false;try{has=localStorage.getItem('sl_c')!==null;C=JSON.parse(localStorage.getItem('sl_c')||'[]');T=JSON.parse(localStorage.getItem('sl_t')||'[]')}catch(e){C=[];T=[]}if(!has&&!C.length){C=SEED.C||[];T=SEED.T||[];sv()}}
+function sv(){try{localStorage.setItem('sl_c',JSON.stringify(C));localStorage.setItem('sl_t',JSON.stringify(T))}catch(e){}}
+const $=i=>document.getElementById(i);
+const esc=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tel=p=>'tel:'+(p||'').replace(/[^\d+]/g,'');
+const map=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a||'');
+function tab(n){['v1','v2','v3'].forEach((v,i)=>$(v).classList.toggle('hide',i+1!==n));$('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);$('fab').classList.toggle('hide',n===3);render()}
+function info(c){return `<div class="n">${esc(c.name)}</div><div class="m">📞 ${esc(c.phone)}</div>${c.addr?`<div class="m">📍 ${esc(c.addr)}</div>`:''}${c.drop?`<div class="m">📦 Gửi: <b>${esc(c.drop)}</b></div>`:''}${c.note?`<div class="m">📝 ${esc(c.note)}</div>`:''}`}
+function render(){
+ const q=($('q').value||'').toLowerCase();
+ $('cn').textContent=T.filter(x=>!x.done).length;
+ // khach quen
+ const L=C.filter(c=>(c.name+c.phone+c.addr+c.drop).toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'vi'));
+ $('list').innerHTML=L.length?L.map(c=>{const inT=T.some(x=>x.id===c.id);return `<div class="card">${info(c)}<div class="row"><a class="b call" href="${tel(c.phone)}">📞 Gọi</a><button class="b" onclick="addT('${c.id}')" ${inT?'disabled':''}>${inT?'✓ Đã trong hôm nay':'＋ Ship hôm nay'}</button><button class="b" onclick="edit('${c.id}')">Sửa</button></div></div>`}).join(''):'<div class="empty">Chưa có khách nào. Bấm "＋ Thêm khách".</div>';
+ // hom nay
+ const rows=T.map((t,i)=>({t,i,c:C.find(c=>c.id===t.id)})).filter(r=>r.c);
+ $('v1').innerHTML=rows.length?rows.map(({t,i,c})=>`<div class="card ${t.done?'done':''}"><div style="display:flex;align-items:center"><span class="num">${i+1}</span><div style="flex:1">${info(c)}</div></div>
+ <div class="row"><a class="b call" href="${tel(c.phone)}">📞 Gọi</a><a class="b" target="_blank" rel="noopener" href="${map(c.addr)}">🗺 Bản đồ</a></div>
+ <div class="row"><button class="b" onclick="mv(${i},-1)">▲</button><button class="b" onclick="mv(${i},1)">▼</button><button class="b" onclick="dn(${i})">${t.done?'↩ Chưa xong':'✓ Xong'}</button><button class="b dg" onclick="rm(${i})">Bỏ</button></div></div>`).join('')+'<div class="row"><button class="b dg" onclick="clr()">Xoá hết danh sách hôm nay</button></div>':'<div class="empty">Chưa có đơn hôm nay.<br>Vào "Khách quen" bấm "＋ Ship hôm nay".</div>';
+}
+function addT(id){if(!T.some(x=>x.id===id))T.push({id,done:false});sv();render()}
+function mv(i,d){const j=i+d;if(j<0||j>=T.length)return;[T[i],T[j]]=[T[j],T[i]];sv();render()}
+function dn(i){T[i].done=!T[i].done;sv();render()}
+function rm(i){T.splice(i,1);sv();render()}
+function clr(){if(T.length&&confirm_()){T=[];sv();render()}}
+function confirm_(){return window.__c=window.__c?(window.__c=false,true):(setTimeout(()=>window.__c=false,3000),window.__c=true,alert_('Bấm lần nữa để xác nhận xoá'),false)}
+function alert_(m){const d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#333;color:#fff;padding:10px 16px;border-radius:10px;z-index:9';document.body.appendChild(d);setTimeout(()=>d.remove(),2000)}
+function edit(id){eid=id;const c=C.find(x=>x.id===id)||{};$('ft').textContent=id?'Sửa khách':'Thêm khách';$('fn').value=c.name||'';$('fp').value=c.phone||'';$('fa').value=c.addr||'';$('fd').value=c.drop||'';$('fo').value=c.note||'';tab(3)}
+function save(){const name=$('fn').value.trim(),phone=$('fp').value.trim();if(!name||!phone){alert_('Cần nhập tên và sđt');return}
+ const o={name,phone,addr:$('fa').value.trim(),drop:$('fd').value.trim(),note:$('fo').value.trim()};
+ if(eid){Object.assign(C.find(x=>x.id===eid),o)}else{C.push({id:'c'+Date.now(),...o})}
+ sv();tab(2)}
+function exp(){const s=JSON.stringify({C,T});
+ $('bk').classList.remove('hide');$('bk').value=s;$('bk').focus();$('bk').select();alert_('Copy đoạn mã dưới, dán vào app Ghi chú')}
+function impT(){const s=$('bk').value.trim();if(!s){alert_('Dán mã sao lưu vào ô trước');return}try{const d=JSON.parse(s);C=d.C||[];T=d.T||[];sv();render();alert_('Đã khôi phục')}catch(e){alert_('Mã không hợp lệ')}}
+function imp(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);C=d.C||[];T=d.T||[];sv();render();alert_('Đã khôi phục')}catch(e){alert_('File không hợp lệ')}};r.readAsText(f)}
+ld();render();
+</script></body></html>
